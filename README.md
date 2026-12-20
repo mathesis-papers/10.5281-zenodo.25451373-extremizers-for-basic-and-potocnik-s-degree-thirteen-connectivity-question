@@ -5,13 +5,15 @@
 We answer the degree-thirteen case of Bašić and Potočnik's question in Connectivity of graphs with two edge orbits, arXiv:2612.18646v1, §6, p. 15, by deducing from their atom argument that the minimum vertex connectivity is 12. We classify all extremizers among finite connected 13-regular simple graphs with at most two edge orbits. Each arises from a noncomplete vertex- and edge-transitive 6-regular graph by replacing each vertex by an edge. We also determine the minimum at degree 19 and attain Mader's bound at every multiple of three starting at six.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25451374](https://doi.org/10.5281/zenodo.25451374)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25451373](https://doi.org/10.5281/zenodo.25451373)
 - License: CC-BY-4.0
 - Version: 1
 - Mathesis record: [basic-potocnik-2026-degree-thirteen-connectivity](https://mathesis-omega-research.apps.chrono-ai.fun/papers/basic-potocnik-2026-degree-thirteen-connectivity?version=1)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Extremizers for Bašić and Potočnik's degree-thirteen connectivity question. Mathesis, version 1. https://mathesis-omega-research.apps.chrono-ai.fun/papers/basic-potocnik-2026-degree-thirteen-connectivity?version=1
+Haobo Ma, Wenlin Zhang (2026). Extremizers for Bašić and Potočnik's degree-thirteen connectivity question. Mathesis, version 1. https://doi.org/10.5281/zenodo.25451374
 
 ## Statement progress
 
