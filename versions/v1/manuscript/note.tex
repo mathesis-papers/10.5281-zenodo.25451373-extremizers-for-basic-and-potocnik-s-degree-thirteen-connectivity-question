@@ -1,0 +1,235 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{unicode=true,pdftitle={Extremizers for Ba\v{s}i\'{c} and Poto\v{c}nik's degree-thirteen connectivity question},pdfauthor={Haobo Ma and Wenlin Zhang},pdfsubject={Vertex connectivity, edge orbits, and sharpness at degree thirteen. CC BY 4.0.}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{Extremizers for Ba\v{s}i\'{c} and Poto\v{c}nik's degree-thirteen connectivity question}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We answer the degree-thirteen case of Ba\v{s}i\'{c} and Poto\v{c}nik's
+question in \emph{Connectivity of graphs with two edge orbits},
+arXiv:2612.18646v1, \S~6, p.~15, by deducing from their atom argument
+that the minimum vertex connectivity is~12. We classify all extremizers
+among finite connected $13$-regular simple graphs with at most two edge
+orbits. Each arises from a noncomplete vertex- and edge-transitive
+$6$-regular graph by replacing each vertex by an edge. We also determine
+the minimum at degree~19 and attain Mader's bound at every multiple
+of three starting at six.
+\end{abstract}
+
+\section{The minimum and the equality case}
+For primes $d\ge13$ with $d\equiv1\pmod6$, Ba\v{s}i\'{c} and
+Poto\v{c}nik write that \lq\lq we do not know the smallest
+vertex-connectivity of a connected $d$-valent graph with at most two
+edge orbits'' \cite[\S~6, p.~15]{bp}. At degree~13 they give bounds
+11 and 12 and report a minimum of 12 for exactly two edge orbits
+through order 48. Their factorization of a minimum cut excludes 11.
+To classify the graphs attaining 12 we count missing edges between atoms.
+
+All graphs are finite and simple. We use orbits of unordered edges under
+the full automorphism group. For connected $G$, let $\kappa(G)$ be the
+minimum number of vertices whose removal disconnects it, with
+$\kappa(K_n)=n-1$. In $Q[K_s]$ each vertex becomes a clique of order
+$s$, with all possible edges between cliques corresponding to adjacent
+vertices of $Q$ and none between other cliques.
+
+\begin{theorem}\label{thm:main}
+Every connected $13$-regular graph with at most two edge orbits has
+$\kappa\ge12$. The graphs attaining $12$ are precisely $Q[K_2]$
+for connected noncomplete $6$-regular graphs $Q$ that are both
+vertex- and edge-transitive. Each has exactly two edge orbits.
+\end{theorem}
+
+\begin{proof}
+Suppose $\kappa<13$. Write $N(A)$ for the external neighbourhood
+of a vertex set $A$. An atom is a smallest nonempty $A$ with
+$|N(A)|=\kappa$ and $A\cup N(A)\ne V(G)$. Such sets exist by taking
+a component left by a minimum cut and then minimizing.
+
+We use \cite[Corollary~15 and \S~4.2, Claims~1--3, pp.~8--10]{bp}.
+Case~I gives $\kappa\ge13$ by primality, so Case~II holds.
+The graph is vertex-transitive and the atoms form an invariant partition
+into connected sets of size $a$. The internal edges form one orbit,
+the edges between atoms another. Each $N(A)$ consists of $m\ge2$
+atoms, with the same number $b$ of edges from $A$ to each.
+The stabilizer of $A$ acts transitively on its vertices, so $G[A]$
+is regular of some degree $k$. Consequently
+\[
+ \kappa=ma,\qquad 13-\kappa\le k\le a-1,\qquad a(13-k)=mb.
+\]
+Thus $14-\kappa\le a\le\kappa/2$, giving $\kappa\ge10$.
+Primality excludes $11$ since $a,m\ge2$. At $10$ we must have
+$a=5$ and $m=2$, impossible since the degree sum $65$ on $A$
+equals twice the number of internal edges plus $2b$.
+
+\medskip\noindent\emph{The atom size at equality.}
+Let $\kappa=12$. Then $a\in\{2,3,4,6\}$. At $a=3$ connectedness
+forces $k=2$, but $4\nmid33$. At $a=4$ we have $k=2$ or $3$,
+but neither $44$ nor $40$ is divisible by~3.
+
+Suppose $a=6$, so $m=2$. Between adjacent atoms $A,B$ the bipartite
+graph of crossing edges has $b=3(13-k)\ge24$ edges and no isolated
+vertices, since each atom lies in the other's neighbourhood.
+Its edges form one orbit under the stabilizer of the unordered pair
+$\{A,B\}$, as any map carrying one such edge to another preserves that
+pair. We claim this bipartite graph is regular.
+
+Indeed, if the two endpoint degrees differ, say $s<t$, every edge
+has these endpoint degrees. If both degrees occur in $A$, they occur
+in $B$ as well. The neighbours of a vertex of each degree in $A$
+give disjoint sets of sizes $s,t$ in $B$, so $s+t\le6$.
+Each edge has one endpoint of each degree, whence
+$12=b/s+b/t$ and $b=12st/(s+t)\le3(s+t)\le18$.
+If $A$ has constant degree, so does $B$, and the two degrees agree
+by counting edges. This proves the claim.
+
+The common degree is $(13-k)/2$. Since $G[A]$ is connected,
+$2\le k\le5$, leaving $k=3$ or $5$.
+For $k=3$ the missing pairs between $A$ and $B$ form a perfect matching.
+For a crossing edge $xy$, $x\in A$, $y\in B$, count how many endpoints
+are adjacent within their own atom to the missing partner of the other
+endpoint. This integer is invariant even under interchange of the atoms.
+For fixed $y$, exactly three of its five neighbours $x$ in $A$ contribute
+at $x$, since the missing partner of $y$ has three neighbours there.
+The same count holds with the sides exchanged. The constant count per
+edge would therefore be $2\cdot6\cdot3/30=6/5$.
+
+For $k=5$ the atom $A$ is complete. Each of the twelve vertices of
+$N(A)$ misses exactly two vertices of $A$. The stabilizer of $A$
+is transitive on its fifteen pairs, since they are internal edges.
+Each pair would be missed equally often, contradicting $15\nmid12$.
+
+\medskip\noindent\emph{The quotient and the converse.}
+Thus $a=2$, $m=6$, $k=1$. All twelve possible external neighbours
+of each vertex occur. Contracting the atoms gives a connected
+$6$-regular graph $Q$ with $G=Q[K_2]$. The actions on atoms and
+on crossing edges give vertex- and edge-transitivity of $Q$.
+It is noncomplete since $G$ is noncomplete.
+
+Conversely, for any such $Q$, the graph $Q[K_2]$ is connected of degree
+13. Automorphisms of $Q$ lift, and we may swap the two vertices in
+each pair independently. This gives at most two edge orbits. Removing
+the six pairs adjacent to a given pair separates it from a pair over
+a non-neighbour. Thus $\kappa=12$ by the lower bound, and there are
+exactly two orbits by \cite[Theorem~2, p.~2]{bp}.
+\end{proof}
+
+\begin{corollary}
+The unique smallest extremizer is the join of four copies of $2K_2$,
+of order~16.
+\end{corollary}
+\begin{proof}
+The graph $Q$ has at least eight vertices. At order eight its complement
+is a perfect matching, so $Q$ is the complete four-partite graph with
+parts of size two. Permuting parts and swapping their vertices gives
+both required transitivities. Replacing each vertex by an edge gives
+the stated join.
+\end{proof}
+
+The example occurs in van Dam's spectral table \cite[Appendix A.3.1,
+p.~119, row~19]{vd} as the complement of $4C_4$, and in Goryainov
+and Shalaginov \cite[Proposition~3, p.~107, and p.~114]{gs}.
+Its connectivity also follows from Panasenko \cite[Proposition~7(2),
+p.~5]{pan}. Indeed, the four parts of size four give a divisible
+design graph with parameters $(v,k,\lambda_1,\lambda_2,m,n)
+=(16,13,12,10,4,4)$. Two distinct vertices in one part have all
+twelve outside vertices as common neighbours. Across parts they have
+eight vertices in the other parts and their two mates. Thus
+$\lambda_1=k-1$ and $\lambda_2=2k-v$, as required.
+
+\section{Other valencies}
+
+\begin{corollary}
+For prime $d=6t+1$ with $t\ge3$, the minimum vertex connectivity for
+connected $d$-regular graphs with at most two edge orbits is $15$ at
+$t=3$ and is at least $4t+4$ for $t\ge4$.
+\end{corollary}
+\begin{proof}
+Corollary~6 of \cite[p.~3]{bp} gives $4t+3$. If equality holds,
+the same Case~II argument gives $ma=4t+3$ and $a\ge2t-1$.
+Oddness forces $m\ge3$, so $6t-3\le4t+3$ and $t\le3$.
+At $t=3$ take $K_{3,3}[K_5]$, of degree $19$ and connectivity $15$
+with exactly two edge orbits by \cite[Proposition~17, p.~13]{bp}.
+\end{proof}
+
+The second paragraph of \cite[\S~6, p.~15]{bp} leaves multiples of
+three aside in discussing sharpness of Mader's bound. Deleting a
+matching between successive cliques gives the following family.
+
+\begin{corollary}
+For every $r\ge2$ there is a connected vertex-transitive $3r$-regular
+graph with exactly two edge orbits and connectivity $2r+2$.
+\end{corollary}
+\begin{proof}
+Arrange four cliques of order $r+1$ around a square, giving each clique
+the same set of distinct labels. Between successive cliques join
+vertices of different labels. Add no edges between opposite cliques.
+Each vertex has $r$ neighbours in its own clique and $r$ in each
+adjacent clique. The graph is connected. Square symmetries and simultaneous
+label permutations act transitively on vertices and on each edge type.
+An internal edge has $3(r-1)$ common neighbours of its endpoints,
+$r-1$ in each available clique. A crossing edge has $2(r-1)$, all
+in its two endpoint cliques. Thus the types are distinct.
+Deleting two opposite cliques disconnects the graph, and Mader's bound
+\cite[Theorem~2(ii), p.~2]{bp} gives the reverse inequality if
+$\kappa<3r$. Otherwise $3r\ge2r+2$ suffices.
+\end{proof}
+
+\section{Formal statements}
+
+The Lean declaration \texttt{twelve\_le\_vertexConnectivity} states the
+universal lower bound in Theorem~\ref{thm:main}, and
+\texttt{minimum\_vertexConnectivity\_degree\_thirteen} states that
+bound together with attainment on 16 vertices using an edge-orbit
+cover by two representatives.
+See the \href{https://github.com/the-omega-institute/trureturing/blob/f353fc111fe8455c34ee185c440b199369b8b89c/D5/S3/Combinatorics/Graph/VertexConnectivity/DegreeThirteen.lean#L241}{lower bound} and \href{https://github.com/the-omega-institute/trureturing/blob/f353fc111fe8455c34ee185c440b199369b8b89c/D5/S3/Combinatorics/Graph/VertexConnectivity/DegreeThirteen.lean#L299}{minimum theorem}.
+The declaration \texttt{matchingJoin\_connectivity} gives exact
+connectivity $4t-4$ for the join of $t\ge2$ copies of $2K_2$, and
+\texttt{atMostTwoEdgeOrbits} gives a cover by two representatives for
+the order-16 instance.
+See the \href{https://github.com/the-omega-institute/trureturing/blob/f353fc111fe8455c34ee185c440b199369b8b89c/D5/S3/Combinatorics/Graph/VertexConnectivity/DegreeThirteenWitness.lean#L187}{matching-join formula} and \href{https://github.com/the-omega-institute/trureturing/blob/f353fc111fe8455c34ee185c440b199369b8b89c/D5/S3/Combinatorics/Graph/VertexConnectivity/DegreeThirteenWitness.lean#L350}{orbit cover}.
+The classification, the exact orbit count, the smallest-order
+conclusion and the other valencies have written proofs above.
+
+\begin{thebibliography}{9}
+\bibitem{bp} Nino Ba\v{s}i\'{c} and Primo\v{z} Poto\v{c}nik,
+\emph{Connectivity of graphs with two edge orbits} (2026),
+\href{https://arxiv.org/abs/2612.18646v1}{arXiv:2612.18646v1}.
+\bibitem{vd} E.~R. van Dam, \emph{Graphs with few eigenvalues},
+\href{https://cage.ugent.be/geometry/Theses/30/evandam.pdf}{doctoral thesis},
+Tilburg (1996).
+\bibitem{gs} S.~V. Goryainov and L.~V. Shalaginov,
+\href{https://www.mathnet.ru/eng/semr308}{\emph{On Deza graphs with
+14, 15 and 16 vertices}}, Siberian Electronic Mathematical Reports
+\textbf{8} (2011), 105--115 (in Russian).
+\bibitem{pan} D.~I. Panasenko, \emph{The vertex connectivity of some
+classes of divisible design graphs} (2022),
+\href{https://arxiv.org/abs/2204.06253v1}{arXiv:2204.06253v1}.
+\end{thebibliography}
+
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under \href{https://creativecommons.org/licenses/by/4.0/}{Creative
+Commons Attribution 4.0 International (CC BY 4.0)}.
+\end{document}
+
